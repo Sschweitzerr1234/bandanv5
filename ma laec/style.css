@@ -1,0 +1,430 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #dc2626;
+    --red-dark: #991b1b;
+    --bg-dark: #0f172a;
+    --bg-darker: #020617;
+    --bg-card: #1e293b;
+    --text-light: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --border: #334155;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-darker);
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    background-image: url(img/titulo.jpg);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.header-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3.75rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.header-subtitle {
+    font-size: 1.5rem;
+    color: #d1d5db;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* NAVEGAÇÃO */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--bg-card);
+    border-bottom: 2px solid var(--red);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+}
+
+.nav-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+/* MAIN */
+main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+}
+
+section {
+    margin-bottom: 4rem;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-header svg {
+    width: 2rem;
+    height: 2rem;
+    color: var(--red);
+}
+
+.section-header h2 {
+    font-size: 2.25rem;
+    font-weight: bold;
+}
+
+/* CARDS GENÉRICOS */
+.card {
+    background-color: var(--bg-card);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+}
+
+.card:hover {
+    border-color: var(--red);
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.2);
+}
+
+/* HISTÓRIA */
+.historia-content {
+    background-color: var(--bg-card);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    border: 1px solid var(--border);
+}
+
+.historia-content p {
+    color: #a8adb5;
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+/* INTEGRANTES */
+.integrantes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.member-card {
+    background: linear-gradient(to bottom right, var(--bg-card), #0f172a);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+}
+
+.member-card:hover {
+    border-color: var(--red);
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.2);
+}
+
+.member-photo {
+    width: 100%;
+    height: 250px;
+    background-color: #334155;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    background-size: cover;
+    background-position: center;
+}
+
+.member-name {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--text-light); /* ALTERADO: Removida a cor vermelha */
+    margin-bottom: 0.25rem;
+}
+
+.member-role {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #9ca3af;
+    margin-bottom: 0.5rem;
+}
+
+.member-description {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* MÚSICAS */
+.musicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.music-card {
+    background-color: var(--bg-card);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+}
+
+
+.music-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+}
+
+.music-title {
+    font-size: 1.125rem;
+    font-weight: bold;
+    color: var(--text-light); /* ALTERADO: Removida a cor vermelha */
+    flex: 1;
+}
+
+.music-year {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #9ca3af;
+    margin-left: 1rem;
+}
+
+.music-description {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* ÁLBUNS */
+.albuns-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.album-card {
+    background: linear-gradient(to right, var(--bg-card), #1a1f35);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+}
+
+.album-card:hover {
+    border-color: var(--red);
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.1);
+}
+
+.album-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .album-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.album-title {
+    font-size: 1.25rem;
+   
+    color: var(--red);
+}
+
+.album-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: #9ca3af;
+}
+
+.album-type {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: rgba(220, 38, 38, 0.2);
+    color: #f87171;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* CONTATO */
+.contato-grid {
+    background: linear-gradient(to bottom right, var(--bg-card), #1a1f35);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.contato-item {
+    display: flex;
+    gap: 1rem;
+}
+
+.contato-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--red);
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+}
+
+.contato-content h3 {
+    font-weight: bold;
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+}
+
+.contato-content p {
+    font-size: 0.875rem;
+    color: #9ca3af;
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border);
+    padding: 2rem 1rem;
+    margin-top: 4rem;
+}
+
+.footer-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    text-align: center;
+    color: #9ca3af;
+}
+
+.footer-content p {
+    margin-bottom: 0.5rem;
+}
+
+.footer-content .copyright {
+    font-size: 0.875rem;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.25rem;
+    }
+
+    .header-subtitle {
+        font-size: 1.125rem;
+    }
+
+    .nav-container {
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 0.875rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.875rem;
+    }
+
+    .integrantes-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .member-photo {
+        height: 120px;
+    }
+
+    .musicas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .album-info {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* BOTÃO DISCOGRAFIA */
+.discografia-button-container {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+.discografia-button {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.125rem;
+    padding: 1rem 2.5rem;
+    border-radius: 0.5rem;
+    border: 2px solid var(--red);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+}
+
+.discografia-button:hover {
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    box-shadow: 0 6px 25px rgba(220, 38, 38, 0.5);
+    transform: translateY(-2px);
+}
+
+.discografia-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(220, 38, 38, 0.4);
+}
